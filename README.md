@@ -40,10 +40,9 @@ Classification returns a score. The score is not normalized, so it can be positi
  
 - `rLott_Dollar_App.mlapp`: the App Designer app.
 - `drawnObj.m`: the class that stores a drawn shape and computes its features.
-- `template_*.mat`: saved templates, one per gesture.
-- `templateDict.csv`: maps template IDs to gesture names.
+- `template_*.mat`: the saved template for each gesture, with its points. The classifier compares drawings against these.
+- `templateDict.csv`: the index of saved templates. The app reads it at startup and adds a name each time you save a new template.
  
 ## License
  
 See [LICENSE](LICENSE).
- 
