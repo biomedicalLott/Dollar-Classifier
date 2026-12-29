@@ -1,20 +1,49 @@
-# Dollar-Classifier
-Designed by Robert Lott for Intelligent CAD - 
-<p><img src = "https://i.imgur.com/LqCuRsD.png"/></p>
-My implementation of a 1$ Recognizer for User Interface Prototypes
-
-My dollar classifier, uses a simple template matching to distinguish between different shapes. I have implemented this within Matlab App which unfortunately at this time is quite slow. The processing is fast and I have written what I believe to be a fairly efficient implementation of the 1$ classifier. The problem is that matlab app doesn't take user input as quickly as I need it to for this classifier to work very well. At present this template matching's success will change pretty dramatically if you move from one computer to another with the app. 
-
-With this app, I have built in the ability to create new templates from your drawings as well as to test the classifier. 
-
-To create the template, the drawing you make is corrected for rotation and scaled to a very specific size. You can view the templates you create on the right hand side of the app. 
-<p><img src = "https://i.imgur.com/Ake2hLp.png"/> </p>
-
-Classification is based off of a score, the score is not normalized on output and as such will be some value positive or negative. 
-
-Simply draw the shape in the space provided on the left 
-<p><img src = "https://i.imgur.com/ICyFHnz.png"/> </p>
-
-Then select "Classify"
-
-Select clear between interactions so your gesture does not add to the data of the next interaction. 
+# Dollar Classifier
+ 
+A MATLAB implementation of the $1 Unistroke Recognizer for user interface prototypes. It classifies hand-drawn shapes by template matching, using one example per gesture.
+ 
+<p><img src="https://i.imgur.com/LqCuRsD.png"/></p>
+ 
+## Overview
+ 
+The classifier compares a drawn gesture with saved templates and returns a match score. The app also lets you create new templates from your own drawings and test the classifier.
+ 
+Each drawing is rotated and scaled to a fixed size before it is saved as a template. You can view your templates on the right side of the app.
+ 
+<p><img src="https://i.imgur.com/Ake2hLp.png"/></p>
+ 
+The current set includes 13 gestures: the digits 0 to 9, plus arrow, square, and triangle.
+ 
+## Requirements
+ 
+- MATLAB. The app was last saved in R2022a. The app metadata lists R2018a as the minimum supported release, but I have only tested it in R2022a.
+- MATLAB App Designer, included with MATLAB.
+ 
+## Running the App
+ 
+1. Open `rLott_Dollar_App.mlapp` in MATLAB.
+2. Click **Run**.
+3. Draw a shape in the drawing area on the left.
+4. Click **Classify**.
+5. Click **Clear** before your next drawing so the old stroke does not affect the next result.
+ 
+<p><img src="https://i.imgur.com/ICyFHnz.png"/></p>
+ 
+Classification returns a score. The score is not normalized, so it can be positive or negative.
+ 
+## Known Limitations
+ 
+- The MATLAB app is slow to take mouse input, so drawing and classification are not truly real-time.
+- Match results can change from one computer to another, since the app's speed and input handling depend on the machine.
+ 
+## Files
+ 
+- `rLott_Dollar_App.mlapp`: the App Designer app.
+- `drawnObj.m`: the class that stores a drawn shape and computes its features.
+- `template_*.mat`: saved templates, one per gesture.
+- `templateDict.csv`: maps template IDs to gesture names.
+ 
+## License
+ 
+See [LICENSE](LICENSE).
+ 
